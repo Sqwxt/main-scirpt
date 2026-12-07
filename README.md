@@ -1,2 +1,2 @@
-# main-scirpt
+# main
 lua script
