@@ -1,0 +1,2 @@
+# main-scirpt
+lua script
