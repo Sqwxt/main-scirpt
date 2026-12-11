@@ -4,49 +4,6 @@
 --// + NEW: "Hood customs <3" tab (пасхалка silent aim / camlock для Hood Customs)
 --// ============================================================
 
--- ===== ЗАЩИТА HWID =====
-local HttpService = game:GetService("HttpService")
-local WHITELIST_URL = "https://gist.githubusercontent.com/Sqwxt/6cd7ce60fbe2e4f9b7505be817cd2a95/raw/2453f1deaae7a8c241edc09a932af830f8f97151/list.txt" -- из Шага 2
-
-local function getLocalHWID()
-    local parts = {
-        tostring(syn and syn.get_hwid and syn.get_hwid() or ""),
-        tostring(gethwid and gethwid() or ""),
-        tostring(os.getenv and os.getenv("USERNAME") or ""),
-        tostring(os.getenv and os.getenv("COMPUTERNAME") or ""),
-        tostring(os.getenv and os.getenv("PROCESSOR_IDENTIFIER") or ""),
-    }
-    local raw = table.concat(parts, "|")
-    local hash = ""
-    for i = 1, #raw do
-        hash = hash .. string.format("%02x", raw:byte(i) * 31 % 256)
-    end
-    return hash:sub(1, 32)
-end
-
-local function fetchWhitelist()
-    local ok, res = pcall(function()
-        return game:HttpGet(WHITELIST_URL)
-    end)
-    if not ok or not res then return nil end
-    local list = {}
-    for line in res:gmatch("[^\r\n]+") do
-        line = line:gsub("%s*%-%-.*$", ""):gsub("%s", "")
-        if line ~= "" then list[line:lower()] = true end
-    end
-    return list
-end
-
-local myHWID = getLocalHWID()
-local list = fetchWhitelist()
-
-if not list or not list[myHWID:lower()] then
-    pcall(function() setclipboard(myHWID) end)
-    error("🔒 Нет доступа. Твой HWID: " .. myHWID .. " — отправь автору и перезапусти.")
-end
-
-print("[HWID] Доступ разрешён.")
--- ===== КОНЕЦ ЗАЩИТЫ =====
 local Players           = game:GetService("Players")
 local RunService        = game:GetService("RunService")
 local Workspace         = game:GetService("Workspace")
